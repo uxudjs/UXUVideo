@@ -1,0 +1,18 @@
+{
+  "schema_version": "s22-token-retirement-receipt/v1",
+  "task_id": "S22-R38",
+  "attempt_id": "run-20260823-s22-r38-01",
+  "owner": "main-agent:s22_r38",
+  "state": "completed",
+  "baseline_created": true,
+  "cloudflare_access": true,
+  "cloudflare_access_mode": "read-only",
+  "delete_submissions": 0,
+  "external_writes": 0,
+  "request": "work-products/debug/execution-baselines/S22-R38/request-run-20260823-s22-r38-01.json",
+  "manifest": "work-products/debug/execution-baselines/S22-R38/run-20260823-s22-r38-01/manifest.json",
+  "evidence": "work-products/evidence/section22/token-retirement-release-refreeze-20260823.md",
+  "result": "current release, unique target, protected tokens, Worker configuration names, D1 binding, logs state, authenticated production UI, and account usage refrozen",
+  "release_identity": "Worker 2.0.0 / Pages 0.3.0 / API 2 / 7 routes / 72 assets / manifest actual identical",
+  "next": "R39 may start only after terminal verification and action-time confirmation"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "s22-token-retirement-receipt/v1",
+  "task_id": "S22-R39",
+  "attempt_id": "run-20260823-s22-r39-01",
+  "owner": "main-agent:s22_r39",
+  "state": "completed",
+  "action_id": "cloudflare-account-token-retire-uxuvideo-20260823",
+  "action_time_confirmation": true,
+  "baseline_created": true,
+  "cloudflare_access": true,
+  "cloudflare_access_mode": "one-delete-then-read-only-verification",
+  "delete_submissions": 1,
+  "external_writes": 1,
+  "request": "work-products/debug/execution-baselines/S22-R39/request-run-20260823-s22-r39-01.json",
+  "manifest": "work-products/debug/execution-baselines/S22-R39/run-20260823-s22-r39-01/manifest.json",
+  "evidence": "work-products/evidence/section22/token-retirement-delete-recovery-20260823.md",
+  "result": "target account token absent; protected account, analytics, and build tokens present; matching audit deletion event observed",
+  "irreversible_boundary": "attempt consumed; never retry this deletion",
+  "next": "R40 production authenticated and anonymous smoke may start after terminal verification"
+}

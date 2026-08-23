@@ -1,0 +1,21 @@
+{
+  "task_id": "S22-T01",
+  "attempt_id": "run-20260821-s22-t01-01",
+  "owner": "native-worker:s22_t01",
+  "snapshot_root": "work-products/debug/execution-baselines/S22-T01/run-20260821-s22-t01-01",
+  "no_replace": true,
+  "targets": [
+    {
+      "path": "worker::_worker.js",
+      "state": "present-file",
+      "snapshot": "snapshots/0000.bin",
+      "byte_length": 169062
+    },
+    {
+      "path": "worker::work-products/tests/cloudflare-usage-contract.test.mjs",
+      "state": "present-file",
+      "snapshot": "snapshots/0001.bin",
+      "byte_length": 11848
+    }
+  ]
+}

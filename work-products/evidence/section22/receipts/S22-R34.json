@@ -1,0 +1,43 @@
+{
+  "schema_version": "s22-token-retirement-receipt/v1",
+  "task_id": "S22-R34",
+  "attempt_id": "run-20260823-s22-r34-01",
+  "owner": "main-agent:s22_r34",
+  "state": "completed",
+  "baseline": {
+    "inventory_preflight": "green",
+    "target_fingerprint": "green",
+    "create": "green",
+    "prewrite": "green",
+    "inputs": "green",
+    "terminal": "green"
+  },
+  "cloudflare_access": "read-only",
+  "external_writes": 0,
+  "target": {
+    "name": "uxuvideo",
+    "scope": "account token",
+    "unique": true,
+    "enabled": true,
+    "permission_count": 190,
+    "recently_used": false
+  },
+  "replacement": {
+    "name": "UXUVideo Analytics Read 2026-08-22",
+    "scope": "one account",
+    "permission": "Account Analytics",
+    "enabled": true,
+    "production_usage_visible": true
+  },
+  "worker": {
+    "name": "my-blog",
+    "analytics_secret_name_present": true,
+    "d1_binding_present": true,
+    "logs_enabled": false,
+    "traces_enabled": false
+  },
+  "evidence": "work-products/evidence/section22/token-retirement-preflight-20260823.md",
+  "sensitive_values_recorded": false,
+  "deletion_submitted": false,
+  "next": "S22-R35 must refresh the target facts and obtain action-time confirmation before the final delete"
+}

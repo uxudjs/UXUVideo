@@ -1,0 +1,15 @@
+{
+  "schema_version": "s22-token-retirement-receipt/v1",
+  "task_id": "S22-R26",
+  "attempt_id": "run-20260823-s22-r26-01",
+  "owner": "main-agent:s22_r26",
+  "state": "blocked",
+  "launch_status": "not-launched",
+  "baseline_created": false,
+  "external_writes": 0,
+  "cloudflare_access": false,
+  "request": "work-products/debug/execution-baselines/S22-R26/request-run-20260823-s22-r26-01.json",
+  "failure": "worker repository exclusion must explicitly include the attempt root",
+  "retention": "request and failure evidence retained; attempt id permanently consumed",
+  "next": "create a new semantic recovery task and attempt with the exact attempt root excluded"
+}

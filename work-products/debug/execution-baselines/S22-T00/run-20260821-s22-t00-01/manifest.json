@@ -1,0 +1,34 @@
+{
+  "task_id": "S22-T00",
+  "attempt_id": "run-20260821-s22-t00-01",
+  "owner": "native-worker:s22_t00",
+  "snapshot_root": "work-products/debug/execution-baselines/S22-T00/run-20260821-s22-t00-01",
+  "no_replace": true,
+  "targets": [
+    {
+      "path": "worker::work-products/evidence/section21/final-plan-identity.json",
+      "state": "missing",
+      "snapshot": null
+    },
+    {
+      "path": "worker::work-products/evidence/section21/final-plan.md",
+      "state": "missing",
+      "snapshot": null
+    },
+    {
+      "path": "worker::work-products/evidence/section21/final-todo.md",
+      "state": "missing",
+      "snapshot": null
+    },
+    {
+      "path": "worker::work-products/tests/section21-plan-contract.test.mjs",
+      "state": "present-file",
+      "snapshot": "snapshots/0003.bin"
+    },
+    {
+      "path": "worker::work-products/tests/section22-plan-contract.test.mjs",
+      "state": "missing",
+      "snapshot": null
+    }
+  ]
+}

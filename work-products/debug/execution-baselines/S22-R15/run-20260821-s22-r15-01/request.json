@@ -1,0 +1,104 @@
+{
+  "schema_version": "s22-execution-baseline-request/v2",
+  "task_id": "S22-R15",
+  "attempt_id": "run-20260821-s22-r15-01",
+  "owner": "native-worker:s22_r15",
+  "no_replace": true,
+  "attempt_root": "work-products/debug/execution-baselines/S22-R15/run-20260821-s22-r15-01",
+  "targets": [
+    { "repository": "worker", "path": "work-products/tests/cloudflare-usage-contract.test.mjs" },
+    { "repository": "worker", "path": "work-products/tests/worker-only-boundary.test.mjs" },
+    { "repository": "pages", "path": "playwright.config.ts" },
+    { "repository": "pages", "path": "work-products/tests/usage-ui.e2e.spec.ts" },
+    { "repository": "pages", "path": "work-products/tests/offline-boundary.e2e.spec.ts" },
+    { "repository": "pages", "path": "work-products/tests/offline-reject-proxy.mjs" },
+    { "repository": "pages", "path": ".next" },
+    { "repository": "pages", "path": "out" },
+    { "repository": "pages", "path": "tsconfig.tsbuildinfo" },
+    { "repository": "pages", "path": "work-products/tests/artifacts/playwright" },
+    { "repository": "pages", "path": "work-products/tests/work/section22-r15-temp" }
+  ],
+  "inputs": [
+    { "repository": "worker", "path": "work-products/SPEC.md" },
+    { "repository": "worker", "path": "work-products/plan.md" },
+    { "repository": "worker", "path": "work-products/debug/approval-baselines/s22-account-usage-execution-recovery-20260821-02/plan.md" },
+    { "repository": "worker", "path": "work-products/scripts/execution-baseline.mjs" },
+    { "repository": "worker", "path": "work-products/tests/execution-baseline-tool.test.mjs" },
+    { "repository": "worker", "path": "work-products/tests/section22-plan-contract.test.mjs" },
+    { "repository": "worker", "path": "work-products/tests/section22-recovery-plan-contract.test.mjs" },
+    { "repository": "worker", "path": "work-products/tests/section22-baseline-recovery-plan-contract.test.mjs" },
+    { "repository": "worker", "path": "work-products/tests/section22-execution-recovery-plan-contract.test.mjs" },
+    { "repository": "worker", "path": "_worker.js" },
+    { "repository": "worker", "path": "work-products/tests/structured-logging.test.mjs" },
+    { "repository": "pages", "path": "package-lock.json" },
+    { "repository": "pages", "path": "node_modules/.package-lock.json" },
+    { "repository": "pages", "path": ".env" },
+    { "repository": "pages", "path": ".env.local" },
+    { "repository": "pages", "path": ".env.development" },
+    { "repository": "pages", "path": ".env.development.local" },
+    { "repository": "pages", "path": ".env.production" },
+    { "repository": "pages", "path": ".env.production.local" }
+  ],
+  "protected_inputs": [
+    { "repository": "pages", "path": "package.json" },
+    { "repository": "pages", "path": "work-products/tests/iptv-retirement-contract.test.mjs" },
+    { "repository": "pages", "path": "work-products/tests/pages-deployment.test.mjs" },
+    { "repository": "pages", "path": "work-products/tests/repository-test-isolation.test.mjs" }
+  ],
+  "orchestration_outputs": [
+    { "repository": "worker", "path": "work-products/evidence/section22/receipts/S22-R15.json" }
+  ],
+  "repositories": [
+    {
+      "id": "worker",
+      "root": ".",
+      "exclude": [
+        "work-products/todo.md",
+        "work-products/tests/cloudflare-usage-contract.test.mjs",
+        "work-products/tests/worker-only-boundary.test.mjs",
+        "work-products/evidence/section22/receipts/S22-R15.json",
+        "work-products/debug/execution-baselines/S22-R15",
+        "work-products/debug/execution-baselines/S22-R15/run-20260821-s22-r15-01"
+      ]
+    },
+    {
+      "id": "pages",
+      "root": "../UXUV-Pages",
+      "exclude": [
+        "playwright.config.ts",
+        "work-products/tests/usage-ui.e2e.spec.ts",
+        "work-products/tests/offline-boundary.e2e.spec.ts",
+        "work-products/tests/offline-reject-proxy.mjs",
+        ".next",
+        "out",
+        "tsconfig.tsbuildinfo",
+        "work-products/tests/artifacts/playwright",
+        "work-products/tests/work/section22-r15-temp"
+      ]
+    }
+  ],
+  "toolchain": {
+    "node_version": "v20.19.2",
+    "entrypoints": [
+      { "repository": "worker", "path": "work-products/scripts/execution-baseline.mjs" },
+      { "repository": "pages", "path": "node_modules/@playwright/test/cli.js" },
+      { "repository": "pages", "path": "node_modules/next/dist/bin/next" },
+      { "repository": "pages", "path": "node_modules/esbuild/bin/esbuild" }
+    ]
+  },
+  "environment": [
+    { "key": "GIT_OPTIONAL_LOCKS", "state": "present", "sensitive": false, "value": "0" },
+    { "key": "PORT", "state": "present", "sensitive": false, "value": "4173" },
+    { "key": "NEXT_TELEMETRY_DISABLED", "state": "present", "sensitive": false, "value": "1" },
+    { "key": "SECTION21_REVIEW_FIXTURE", "state": "present", "sensitive": false, "value": "0" },
+    { "key": "UXUV_WRITE_VISUAL_CANDIDATE", "state": "present", "sensitive": false, "value": "0" },
+    { "key": "TEMP", "state": "present", "sensitive": true, "sha256": "71c24a68a2e91dcb3cae19a16b73900ffb48cc2e25c0a106bf01649e09c23027" },
+    { "key": "TMP", "state": "present", "sensitive": true, "sha256": "71c24a68a2e91dcb3cae19a16b73900ffb48cc2e25c0a106bf01649e09c23027" },
+    { "key": "TMPDIR", "state": "present", "sensitive": true, "sha256": "71c24a68a2e91dcb3cae19a16b73900ffb48cc2e25c0a106bf01649e09c23027" },
+    { "key": "HTTP_PROXY", "state": "absent", "sensitive": false },
+    { "key": "HTTPS_PROXY", "state": "absent", "sensitive": false },
+    { "key": "ALL_PROXY", "state": "absent", "sensitive": false },
+    { "key": "NO_PROXY", "state": "absent", "sensitive": false }
+  ],
+  "generated_namespaces": []
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "s22-token-retirement-receipt/v1",
+  "task_id": "S22-R35",
+  "attempt_id": "run-20260823-s22-r35-01",
+  "owner": "main-agent:s22_r35",
+  "state": "blocked",
+  "launch_status": "baseline-created-external-write-not-launched",
+  "baseline_created": true,
+  "cloudflare_access": true,
+  "cloudflare_access_mode": "read-only",
+  "action_confirmation_received": true,
+  "delete_submissions": 0,
+  "external_writes": 0,
+  "request": "work-products/debug/execution-baselines/S22-R35/request-run-20260823-s22-r35-01.json",
+  "manifest": "work-products/debug/execution-baselines/S22-R35/run-20260823-s22-r35-01/manifest.json",
+  "evidence": "work-products/evidence/section22/token-retirement-delete-20260823.md",
+  "failure": "protected Pages release/current identity drift after a local release rebuild",
+  "retention": "request, manifest, evidence, receipt, and attempt remain immutable; attempt id permanently consumed",
+  "next": "use a new recovery task and attempt with the current validated release identity; do not rebuild release/current after baseline creation"
+}

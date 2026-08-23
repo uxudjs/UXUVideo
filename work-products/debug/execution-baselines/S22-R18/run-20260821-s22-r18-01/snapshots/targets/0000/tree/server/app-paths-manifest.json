@@ -1,0 +1,11 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/favorites/page": "app/favorites/page.js",
+  "/page": "app/page.js",
+  "/player/page": "app/player/page.js",
+  "/premium/favorites/page": "app/premium/favorites/page.js",
+  "/premium/page": "app/premium/page.js",
+  "/premium/settings/page": "app/premium/settings/page.js",
+  "/settings/page": "app/settings/page.js"
+}

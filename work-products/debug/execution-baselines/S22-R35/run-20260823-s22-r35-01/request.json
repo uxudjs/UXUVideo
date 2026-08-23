@@ -1,0 +1,64 @@
+{
+  "schema_version": "s22-execution-baseline-request/v2",
+  "task_id": "S22-R35",
+  "attempt_id": "run-20260823-s22-r35-01",
+  "owner": "main-agent:s22_r35",
+  "no_replace": true,
+  "attempt_root": "work-products/debug/execution-baselines/S22-R35/run-20260823-s22-r35-01",
+  "targets": [
+    { "repository": "worker", "path": "work-products/evidence/section22/token-retirement-delete-20260823.md" }
+  ],
+  "inputs": [
+    { "repository": "worker", "path": "work-products/SPEC.md" },
+    { "repository": "worker", "path": "work-products/plan.md" },
+    { "repository": "worker", "path": "work-products/debug/approval-baselines/s22-cloudflare-token-retirement-execution-recovery-20260823-05/plan.md" },
+    { "repository": "worker", "path": "work-products/evidence/section22/token-retirement-preflight-20260823.md" },
+    { "repository": "worker", "path": "work-products/evidence/section22/receipts/S22-R34.json" }
+  ],
+  "protected_inputs": [
+    { "repository": "worker", "path": "_worker.js" },
+    { "repository": "pages", "path": "package.json" },
+    { "repository": "pages", "path": "release/current" }
+  ],
+  "orchestration_outputs": [
+    { "repository": "worker", "path": "work-products/evidence/section22/receipts/S22-R35.json" }
+  ],
+  "repositories": [
+    {
+      "id": "worker",
+      "root": ".",
+      "exclude": [
+        "work-products/todo.md",
+        "work-products/debug/execution-baselines/S22-R35",
+        "work-products/debug/execution-baselines/S22-R35/run-20260823-s22-r35-01",
+        "work-products/evidence/section22/token-retirement-delete-20260823.md",
+        "work-products/evidence/section22/receipts/S22-R35.json",
+        "work-products/tests/work/s22/UXUV-Pages",
+        "work-products/tests/work/s22/UXUVideo"
+      ]
+    },
+    {
+      "id": "pages",
+      "root": "../UXUV-Pages",
+      "exclude": [
+        ".next",
+        "out",
+        "release",
+        "tsconfig.tsbuildinfo",
+        "work-products/tests/artifacts/playwright",
+        "work-products/tests/work/kvideo-webview-compatibility",
+        "work-products/tests/work/pwa-release",
+        "work-products/tests/work/release-manifest",
+        "work-products/tests/work/section21-candidate-draft"
+      ]
+    }
+  ],
+  "toolchain": {
+    "node_version": "v20.19.2",
+    "entrypoints": [
+      { "repository": "worker", "path": "work-products/scripts/execution-baseline.mjs" }
+    ]
+  },
+  "environment": [],
+  "generated_namespaces": []
+}

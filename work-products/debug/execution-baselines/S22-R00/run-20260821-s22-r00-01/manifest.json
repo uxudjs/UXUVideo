@@ -1,0 +1,27 @@
+{
+  "task_id": "S22-R00",
+  "attempt_id": "run-20260821-s22-r00-01",
+  "owner": "native-worker:s22_r00",
+  "snapshot_root": "work-products/debug/execution-baselines/S22-R00/run-20260821-s22-r00-01",
+  "no_replace": true,
+  "canonical_path_set": [
+    "worker::work-products/tests/section22-plan-contract.test.mjs",
+    "worker::work-products/tests/section22-recovery-plan-contract.test.mjs"
+  ],
+  "targets": [
+    {
+      "path": "worker::work-products/tests/section22-plan-contract.test.mjs",
+      "state": "present-file",
+      "snapshot": "snapshots/0000.bin",
+      "byte_length": 6257,
+      "reparse_point": false
+    },
+    {
+      "path": "worker::work-products/tests/section22-recovery-plan-contract.test.mjs",
+      "state": "missing",
+      "snapshot": null,
+      "byte_length": null,
+      "reparse_point": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "task_id": "S22-T03",
+  "attempt_id": "run-20260821-s22-t03-01",
+  "owner": "native-worker:s22_t03",
+  "snapshot_root": "work-products/debug/execution-baselines/S22-T03/run-20260821-s22-t03-01",
+  "no_replace": true,
+  "targets": [
+    {
+      "path": "worker::CHANGELOG.md",
+      "state": "present-file",
+      "snapshot": "snapshots/0000.bin",
+      "byte_length": 14595
+    },
+    {
+      "path": "worker::README.md",
+      "state": "present-file",
+      "snapshot": "snapshots/0001.bin",
+      "byte_length": 6143
+    },
+    {
+      "path": "worker::work-products/tests/worker-only-boundary.test.mjs",
+      "state": "present-file",
+      "snapshot": "snapshots/0002.bin",
+      "byte_length": 7344
+    }
+  ]
+}

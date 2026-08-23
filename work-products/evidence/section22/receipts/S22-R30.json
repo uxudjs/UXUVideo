@@ -1,0 +1,15 @@
+{
+  "schema_version": "s22-token-retirement-receipt/v1",
+  "task_id": "S22-R30",
+  "attempt_id": "run-20260823-s22-r30-01",
+  "owner": "main-agent:s22_r30",
+  "state": "blocked",
+  "launch_status": "not-launched",
+  "baseline_created": false,
+  "external_writes": 0,
+  "cloudflare_access": false,
+  "request": "work-products/debug/execution-baselines/S22-R30/request-run-20260823-s22-r30-01.json",
+  "failure": "repository worker inventory included two noncanonical nested-checkout directory entries",
+  "retention": "request and failure evidence retained; attempt id permanently consumed",
+  "next": "new recovery tasks must exclude both preserved nested checkout directories and preflight inventory paths"
+}

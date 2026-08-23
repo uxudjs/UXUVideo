@@ -1,0 +1,18 @@
+{
+  "schema_version": "s22-token-retirement-receipt/v1",
+  "task_id": "S22-R40",
+  "attempt_id": "run-20260823-s22-r40-01",
+  "owner": "main-agent:s22_r40",
+  "state": "completed",
+  "baseline_created": true,
+  "cloudflare_access": true,
+  "cloudflare_access_mode": "read-only-production-and-dashboard-verification",
+  "delete_submissions": 0,
+  "external_writes": 0,
+  "request": "work-products/debug/execution-baselines/S22-R40/request-run-20260823-s22-r40-01.json",
+  "manifest": "work-products/debug/execution-baselines/S22-R40/run-20260823-s22-r40-01/manifest.json",
+  "evidence": "work-products/evidence/section22/token-retirement-post-delete-smoke-recovery-20260823.md",
+  "result": "production root, security headers, release versions, authenticated usage, anonymous denial, structured 404, deployment, D1 binding, key names, and logs/traces state are green",
+  "release_identity": "Worker 2.0.0 / Pages 0.3.0 / API 2",
+  "next": "R41 final evidence, review, and ship gate may start after terminal verification"
+}

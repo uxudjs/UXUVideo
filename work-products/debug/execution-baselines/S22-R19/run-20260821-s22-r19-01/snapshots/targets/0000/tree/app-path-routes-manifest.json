@@ -1,0 +1,11 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/favorites/page": "/favorites",
+  "/page": "/",
+  "/player/page": "/player",
+  "/premium/favorites/page": "/premium/favorites",
+  "/premium/page": "/premium",
+  "/premium/settings/page": "/premium/settings",
+  "/settings/page": "/settings"
+}

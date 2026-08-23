@@ -1,0 +1,70 @@
+{
+  "schema_version": "s22-execution-baseline-request/v2",
+  "task_id": "S22-R16",
+  "attempt_id": "run-20260821-s22-r16-01",
+  "owner": "native-worker:s22_r16",
+  "no_replace": true,
+  "attempt_root": "work-products/debug/execution-baselines/S22-R16/run-20260821-s22-r16-01",
+  "targets": [
+    { "repository": "worker", "path": "work-products/evidence/section22/worker-validation.md" },
+    { "repository": "worker", "path": "work-products/tests/work/section22-r16-temp" },
+    { "repository": "worker", "path": "work-products/tests/work/execution-baseline-tool" }
+  ],
+  "inputs": [
+    { "repository": "worker", "path": "work-products/SPEC.md" },
+    { "repository": "worker", "path": "work-products/plan.md" },
+    { "repository": "worker", "path": "work-products/debug/approval-baselines/s22-account-usage-execution-recovery-20260821-02/plan.md" },
+    { "repository": "worker", "path": "work-products/scripts/execution-baseline.mjs" },
+    { "repository": "worker", "path": "work-products/tests/execution-baseline-tool.test.mjs" },
+    { "repository": "worker", "path": "work-products/tests/section22-plan-contract.test.mjs" },
+    { "repository": "worker", "path": "work-products/tests/section22-recovery-plan-contract.test.mjs" },
+    { "repository": "worker", "path": "work-products/tests/section22-baseline-recovery-plan-contract.test.mjs" },
+    { "repository": "worker", "path": "work-products/tests/section22-execution-recovery-plan-contract.test.mjs" },
+    { "repository": "worker", "path": "_worker.js" },
+    { "repository": "worker", "path": "README.md" },
+    { "repository": "worker", "path": "CHANGELOG.md" },
+    { "repository": "worker", "path": "package.json" },
+    { "repository": "worker", "path": "package-lock.json" },
+    { "repository": "worker", "path": "scripts/check-worker-size.mjs" },
+    { "repository": "worker", "path": "work-products/tests/cloudflare-usage-contract.test.mjs" },
+    { "repository": "worker", "path": "work-products/tests/structured-logging.test.mjs" },
+    { "repository": "worker", "path": "work-products/tests/worker-only-boundary.test.mjs" }
+  ],
+  "protected_inputs": [],
+  "orchestration_outputs": [
+    { "repository": "worker", "path": "work-products/evidence/section22/receipts/S22-R16.json" }
+  ],
+  "repositories": [
+    {
+      "id": "worker",
+      "root": ".",
+      "exclude": [
+        "work-products/todo.md",
+        "work-products/evidence/section22/worker-validation.md",
+        "work-products/evidence/section22/receipts/S22-R16.json",
+        "work-products/debug/execution-baselines/S22-R16",
+        "work-products/debug/execution-baselines/S22-R16/run-20260821-s22-r16-01",
+        "work-products/tests/work/section22-r16-temp",
+        "work-products/tests/work/execution-baseline-tool"
+      ]
+    }
+  ],
+  "toolchain": {
+    "node_version": "v20.19.2",
+    "entrypoints": [
+      { "repository": "worker", "path": "work-products/scripts/execution-baseline.mjs" },
+      { "repository": "worker", "path": "scripts/check-worker-size.mjs" }
+    ]
+  },
+  "environment": [
+    { "key": "GIT_OPTIONAL_LOCKS", "state": "present", "sensitive": false, "value": "0" },
+    { "key": "TEMP", "state": "present", "sensitive": true, "sha256": "6f74556534a3137c914355dd88cbf4e084f42e43f486a003615aaf35e6eff9b9" },
+    { "key": "TMP", "state": "present", "sensitive": true, "sha256": "6f74556534a3137c914355dd88cbf4e084f42e43f486a003615aaf35e6eff9b9" },
+    { "key": "TMPDIR", "state": "present", "sensitive": true, "sha256": "6f74556534a3137c914355dd88cbf4e084f42e43f486a003615aaf35e6eff9b9" },
+    { "key": "HTTP_PROXY", "state": "absent", "sensitive": false },
+    { "key": "HTTPS_PROXY", "state": "absent", "sensitive": false },
+    { "key": "ALL_PROXY", "state": "absent", "sensitive": false },
+    { "key": "NO_PROXY", "state": "absent", "sensitive": false }
+  ],
+  "generated_namespaces": []
+}

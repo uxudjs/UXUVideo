@@ -1,0 +1,39 @@
+{
+  "schema_version": "s22-token-retirement-receipt/v1",
+  "task_id": "S22-R41",
+  "attempt_id": "run-20260823-s22-r41-01",
+  "owner": "main-agent:s22_r41",
+  "state": "completed",
+  "baseline_created": true,
+  "cloudflare_access": false,
+  "cloudflare_access_mode": "none-final-local-audit-only",
+  "delete_submissions": 0,
+  "external_writes": 0,
+  "request": "work-products/debug/execution-baselines/S22-R41/request-run-20260823-s22-r41-01.json",
+  "manifest": "work-products/debug/execution-baselines/S22-R41/run-20260823-s22-r41-01/manifest.json",
+  "evidence": "work-products/evidence/section22/token-retirement-final-recovery-20260823.md",
+  "result": "GO; account token retirement complete and production verified without redeployment",
+  "ship_verdict": "GO",
+  "release_state": "production-verified-no-redeployment-required",
+  "review": {
+    "critical": 0,
+    "important": 0
+  },
+  "terminal_verification": "green",
+  "blockers": [],
+  "recommended": [
+    "continue passive Cloudflare Analytics monitoring",
+    "separately review and authorize commit or push if workflow evidence should enter version history"
+  ],
+  "acknowledged": [
+    "the deleted broad account token is irreversible and must not be recreated",
+    "production proof is version, behavior, and Dashboard evidence rather than an exported exact deployment byte identity",
+    "direct dirty-tree npm test is intentionally not rerun because preserved nested checkouts alter Node test discovery"
+  ],
+  "application_deployments": 0,
+  "d1_writes": 0,
+  "config_writes": 0,
+  "git_commits": 0,
+  "git_pushes": 0,
+  "next": "none; task complete"
+}
