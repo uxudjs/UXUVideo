@@ -25,6 +25,12 @@ const todoPath = 'work-products/todo.md';
 const archivedExecutionBaselines = 'work-products/debug/execution-baselines';
 const currentRollbackWork = 'work-products/debug/section22-current-candidate-rollback-work';
 const stableRepositoryExcludes = [archivedExecutionBaselines, currentRollbackWork];
+// These two historical Git links are not regular files. Keep other new files visible.
+const workerRepositoryExcludes = [
+  ...stableRepositoryExcludes,
+  'work-products/tests/work/s22/UXUV-Pages',
+  'work-products/tests/work/s22/UXUVideo',
+];
 
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const posixJoin = (...parts) => parts.filter(Boolean).join('/');
@@ -97,7 +103,7 @@ const requestFor = (caseRoot, overrides = {}) => {
     repositories: overrides.repositories ?? [{
       id: 'worker',
       root: '.',
-      exclude: [...new Set([...stableRepositoryExcludes, caseRoot.relative, todoPath, attemptRoot])],
+      exclude: [...new Set([...workerRepositoryExcludes, caseRoot.relative, todoPath, attemptRoot])],
     }],
     toolchain: overrides.toolchain ?? {
       node_version: process.version,
@@ -434,7 +440,7 @@ test('create rejects a Worker repository inventory that captures the mutable tod
     repositories: [{
       id: 'worker',
       root: '.',
-      exclude: [...stableRepositoryExcludes, posixJoin(caseRoot.relative, 'attempt-01')],
+      exclude: [...workerRepositoryExcludes, posixJoin(caseRoot.relative, 'attempt-01')],
     }],
   });
 
@@ -550,7 +556,7 @@ test('v2 create and fingerprint reject broad todo exclusion masks', { concurrenc
       repositories: [{
         id: 'worker',
         root: '.',
-        exclude: [...stableRepositoryExcludes, caseRoot.relative, todoPath, mask, attemptRoot],
+        exclude: [...workerRepositoryExcludes, caseRoot.relative, todoPath, mask, attemptRoot],
       }],
     });
     const requestFile = await writeRequest(caseRoot, request);
@@ -636,7 +642,7 @@ test('create requires every mutable resource to be covered by its repository exc
       repositories: [{
         id: 'worker',
         root: '.',
-        exclude: [...stableRepositoryExcludes, 'work-products/todo.md', attemptRoot],
+        exclude: [...workerRepositoryExcludes, 'work-products/todo.md', attemptRoot],
       }],
     });
     const created = await createBaseline(caseRoot, request);
@@ -653,7 +659,7 @@ test('repository inventory records git-visible identities and rejects additions'
       id: 'worker',
       root: '.',
       exclude: [
-        ...stableRepositoryExcludes,
+        ...workerRepositoryExcludes,
         'work-products/todo.md',
         posixJoin(caseRoot.relative, 'attempt-01'),
       ],
@@ -688,7 +694,7 @@ test('an explicitly excluded fixture ledger transition does not drift', { concur
     repositories: [{
       id: 'worker',
       root: '.',
-      exclude: [...stableRepositoryExcludes, todoPath, fixtureLedger, attemptRoot],
+      exclude: [...workerRepositoryExcludes, todoPath, fixtureLedger, attemptRoot],
     }],
   });
   try {
@@ -724,7 +730,7 @@ test('generated namespaces enforce anchored prefixes and terminal state while re
     repositories: [{
       id: 'worker',
       root: '.',
-      exclude: [...stableRepositoryExcludes, 'work-products/todo.md', posixJoin(caseRoot.relative, 'attempt-01')],
+      exclude: [...workerRepositoryExcludes, 'work-products/todo.md', posixJoin(caseRoot.relative, 'attempt-01')],
     }],
     generated_namespaces: [{
       repository: 'worker',
