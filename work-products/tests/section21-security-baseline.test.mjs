@@ -33,7 +33,7 @@ test('S21-T01 freezes complete authentication, D1, CSRF, SSRF, CAS, import, and 
 
 test('S21-T01 keeps authentication, D1, CSRF, SSRF, CAS, import, and Free-budget baselines green', () => {
   const { NODE_TEST_CONTEXT: _nodeTestContext, ...environment } = process.env;
-  const result = spawnSync(process.execPath, ['--test', ...frozenSecurityTests], {
+  const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', ...frozenSecurityTests], {
     cwd: root,
     encoding: 'utf8',
     env: { ...environment, NO_COLOR: '1' },

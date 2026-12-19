@@ -12,3 +12,7 @@ npm-debug.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+
+# Local Playwright transforms and build caches. Retain committed audit snapshots.
+/work-products/tests/work/**/playwright-transform-cache/
+/work-products/debug/execution-baselines/**/snapshots/**/cache/

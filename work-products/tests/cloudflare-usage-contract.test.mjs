@@ -527,12 +527,14 @@ test('usage accepts exactly 512 KiB and rejects one byte more', async () => {
   }
 });
 
-test('usage timeout covers a response body that stalls after headers', async (t) => {
+test('usage timeout covers a response body that stalls after headers', { timeout: 5000 }, async (t) => {
   const { db } = createAuthD1Stub();
   const env = environment(db);
   const cookie = await login(env);
   let observedSignal;
   let bodyController;
+  let markBodyReady;
+  const bodyReady = new Promise((resolve) => { markBodyReady = resolve; });
 
   t.mock.timers.enable({ apis: ['setTimeout'] });
   await withGlobals({
@@ -541,15 +543,18 @@ test('usage timeout covers a response body that stalls after headers', async (t)
       return new Response(new ReadableStream({
         start(controller) {
           bodyController = controller;
+          markBodyReady();
           init.signal.addEventListener('abort', () => controller.error(new DOMException('Aborted', 'AbortError')), { once: true });
         },
       }));
     },
   }, async () => {
     const responsePromise = worker.fetch(usageRequest(cookie), env, {});
-    for (let attempt = 0; attempt < 100 && !observedSignal; attempt += 1) {
-      await new Promise((resolve) => setImmediate(resolve));
-    }
+    // Wait for the stream instead of guessing how many turns authentication takes.
+    await Promise.race([
+      bodyReady,
+      responsePromise.then(() => assert.fail('usage request completed before opening the response stream')),
+    ]);
     assert.ok(observedSignal, 'mock fetch must receive the usage abort signal');
     t.mock.timers.tick(10_000);
     const aborted = observedSignal?.aborted === true;

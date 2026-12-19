@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test work-products/tests",
-    "check:size": "node scripts/check-worker-size.mjs"
+    "test": "node --test \"work-products/tests/*.test.mjs\"",
+    "check:size": "node scripts/check-worker-size.mjs",
+    "test:worker": "node --test \"work-products/tests/{app-update-artifact,auth-d1,baseline-contract,cloudflare-usage-contract,d1-free-budget,free-budget,high-fanout-routes,low-fanout-routes,m3u8-ad-filter,media-routes,media-stream,pages-integrity,premium-aggregation,repository-boundary,review-debug-regressions,section21-security-baseline,section21-worker-contract,security-boundary,source-import-route,structured-logging,sync-cas,upstream-stream-resilience,worker-only-boundary,worker-route-contract}.test.mjs\""
   }
 }

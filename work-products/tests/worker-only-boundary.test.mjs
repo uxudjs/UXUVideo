@@ -38,7 +38,8 @@ test("Worker has no npm or local runtime dependency", () => {
   const packageJson = JSON.parse(read("package.json"));
   assert.deepEqual(packageJson.dependencies ?? {}, {});
   assert.deepEqual(packageJson.devDependencies ?? {}, {});
-  assert.equal(packageJson.scripts.test, "node --test work-products/tests");
+  assert.equal(packageJson.scripts.test, 'node --test "work-products/tests/*.test.mjs"');
+  assert.match(packageJson.scripts["test:worker"], /section21-security-baseline/);
   assert.equal(packageJson.scripts["check:size"], "node scripts/check-worker-size.mjs");
 });
 

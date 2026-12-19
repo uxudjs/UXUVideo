@@ -107,6 +107,11 @@ function textFindings(text) {
   contextualCandidate.lastIndex = 0;
   for (const match of text.matchAll(contextualCandidate)) {
     const value = match[2] ?? match[3] ?? match[4];
+    // A minified ternary can put an unquoted comparison after a member ending in KEY.
+    // A quoted value or assignment must still pass the normal secret checks.
+    if (match[4] && text[match.index - 1] === '.' && match[0].startsWith(match[1] + ':')
+        && text[match.index + match[0].length] === '?'
+        && /^[A-Za-z_]\w*\.\w+===[A-Za-z_]\w*\.\w+$/.test(value)) continue;
     if (/_KEY$/i.test(match[1]) && /^uxuv-[a-z0-9-]+$/i.test(value)) continue;
     if (highEntropy(value) && !syntheticSecret(value)) findings.push(`${match.index}:HIGH_ENTROPY=<redacted>`);
   }
@@ -302,6 +307,13 @@ test('S21-T01 hygiene rules detect every required credential and machine-path cl
     `service${'Token'}="${'Aa1_Bb2-Cc3.Dd4/Ee5+Ff6=Gg7~Hh8'.repeat(2)}"`,
   ];
   for (const sample of samples) assert.ok(textFindings(sample).length > 0, sample.slice(0, 24));
+});
+
+test('hygiene distinguishes nested ternaries from high-entropy key assignments', () => {
+  const comparison = 'r.requestKey===y.LONG_IDENTIFIER_FOR_ROUTE';
+  assert.deepEqual(textFindings(`ok?j.HEAD_REQUEST_KEY:${comparison}?a:b`), []);
+  assert.ok(textFindings(`routeKey="${comparison}"`).length > 0);
+  assert.ok(textFindings(`obj.routeKey=${comparison}?a:b`).length > 0);
 });
 
 test('S21-T01 hygiene recursively scans textual ZIP members', () => {

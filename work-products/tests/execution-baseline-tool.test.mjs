@@ -34,7 +34,8 @@ const exists = async (path) => {
     await access(path);
     return true;
   } catch (error) {
-    if (error.code === 'ENOENT') return false;
+    // A path below the todo file cannot exist. POSIX reports ENOTDIR here.
+    if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return false;
     throw error;
   }
 };
